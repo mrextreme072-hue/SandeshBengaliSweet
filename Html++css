@@ -1,0 +1,181 @@
+<!-- CUSTOMER REVIEWS SLIDER -->
+<section class="reviews">
+  <div class="container">
+    <h2>Customer Reviews</h2>
+
+    <!-- STAR RATING -->
+    <div class="star-rating">
+      ★★★★☆ <span>3.9 / 5</span>
+    </div>
+
+    <div class="slider-wrapper">
+      <button class="arrow left" onclick="slideLeft()">&#10094;</button>
+
+      <div class="slider" id="slider">
+        <div class="review-card">
+          <p>“Authentic Bengali taste! Sandesh bilkul Kolkata jaisa laga.”</p>
+          <h4>— Amit S.</h4>
+        </div>
+
+        <div class="review-card">
+          <p>“Mishti Doi fresh aur creamy thi. Definitely coming again.”</p>
+          <h4>— Priya M.</h4>
+        </div>
+
+        <div class="review-card">
+          <p>“Best Bengali sweet shop in Matunga West. Quality top-notch.”</p>
+          <h4>— Rohit K.</h4>
+        </div>
+
+        <div class="review-card">
+          <p>“Clean shop, polite staff, and authentic sweets.”</p>
+          <h4>— Neha P.</h4>
+        </div>
+      </div>
+
+      <button class="arrow right" onclick="slideRight()">&#10095;</button>
+    </div>
+  </div>
+</section>
+
+<style>
+/* REVIEWS SECTION */
+.reviews {
+  padding: 60px 0;
+  background: #fffaf6;
+  text-align: center;
+}
+
+.reviews h2 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+/* STAR RATING */
+.star-rating {
+  font-size: 1.4rem;
+  color: #f4b400;
+  margin-bottom: 30px;
+}
+
+.star-rating span {
+  font-size: 1rem;
+  color: #333;
+  margin-left: 8px;
+}
+
+/* SLIDER */
+.slider-wrapper {
+  position: relative;
+  max-width: 900px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.slider {
+  display: flex;
+  gap: 20px;
+  scroll-behavior: smooth;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.slider::-webkit-scrollbar {
+  display: none;
+}
+
+.review-card {
+  min-width: 280px;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.review-card p {
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+.review-card h4 {
+  color: #8b1e1e;
+  font-weight: bold;
+}
+
+/* ARROWS */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #8b1e1e;
+  color: #fff;
+  border: none;
+  font-size: 22px;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.arrow.left {
+  left: -10px;
+}
+
+.arrow.right {
+  right: -10px;
+}
+
+.arrow:hover {
+  background: #b63a3a;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .review-card {
+    min-width: 240px;
+  }
+
+  .arrow {
+    display: none; /* swipe friendly */
+  }
+}
+</style>
+
+<script>
+const slider = document.getElementById("slider");
+
+function slideLeft() {
+  slider.scrollBy({ left: -300, behavior: "smooth" });
+}
+
+function slideRight() {
+  slider.scrollBy({ left: 300, behavior: "smooth" });
+}
+
+/* Swipe support */
+let isDown = false;
+let startX;
+let scrollLeft;
+
+slider.addEventListener("mousedown", (e) => {
+  isDown = true;
+  startX = e.pageX - slider.offsetLeft;
+  scrollLeft = slider.scrollLeft;
+});
+
+slider.addEventListener("mouseleave", () => {
+  isDown = false;
+});
+
+slider.addEventListener("mouseup", () => {
+  isDown = false;
+});
+
+slider.addEventListener("mousemove", (e) => {
+  if (!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - slider.offsetLeft;
+  const walk = (x - startX) * 2;
+  slider.scrollLeft = scrollLeft - walk;
+});
+</script>
